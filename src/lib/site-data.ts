@@ -136,12 +136,13 @@ export const prototypes = [
     ],
   },
   {
-    title: "M.Tech Project Prototype",
+    title:
+      "Using Hand Gesture for Solving Mute–Deaf Communication and Controlling a 3D-Printed Prosthetic Hand via IoT",
     meta: "2019 · M.Tech. in Computer Science & Engineering · YMCA University",
     description:
-      "A mobile robotic prototype representing my graduate-stage embedded systems and robotics work, integrating practical electronics, mobility, and experimental hardware development.",
+      "M.Tech project on an IoT-connected, 3D-printed prosthetic hand. Hand-gesture sensing was used both to support communication for mute and deaf users and to command finger motion on the prosthetic model.",
     caption:
-      "M.Tech prototype with embedded robotic integration and experimental hardware implementation.",
+      "Graduate hardware project: gesture recognition, IoT control, and a 3D-printed prosthetic hand prototype.",
     images: [],
   },
   {
@@ -257,6 +258,11 @@ export const projects = [
   {
     title: "NeuroLink Drive (Autonomous Vehicle)",
     body: "Learning module that links perception to low-latency driving intent and path updates; explores sensor fusion and neural controllers in simulation.",
+  },
+  {
+    title:
+      "Using Hand Gesture for Solving Mute–Deaf Communication and Controlling a 3D-Printed Prosthetic Hand via IoT",
+    body: "M.Tech project (2019, YMCA University): gesture sensing to support mute and deaf communication and to drive an IoT-controlled, 3D-printed prosthetic hand model.",
   },
   {
     title: "Humanoid Robot",

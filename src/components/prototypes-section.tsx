@@ -23,7 +23,7 @@ export function PrototypesSection() {
       id="prototypes"
       eyebrow="Hardware"
       title="Prototype Evolution"
-      intro="From early unmanned ground vehicle prototyping to embedded robotic systems and disaster-response SLAM platforms, these projects reflect a long-term hands-on journey in robotics, autonomy, and intelligent field systems."
+      intro="From an early unmanned ground vehicle to a gesture-controlled 3D-printed prosthetic hand and a disaster-response SLAM rover, these platforms mark a long-term hands-on path in robotics, assistive hardware, and field autonomy."
     >
       <div className="space-y-6">
         {prototypes.map((item) => (
@@ -61,12 +61,7 @@ export function PrototypesSection() {
                   </button>
                 ))}
               </div>
-            ) : (
-              <p className="mt-5 rounded-xl border border-dashed border-border bg-muted/40 px-4 py-8 text-sm text-muted-foreground">
-                Field photos from this prototype are not available in the
-                current archive.
-              </p>
-            )}
+            ) : null}
             <p className="mt-4 text-sm text-muted-foreground">{item.caption}</p>
           </article>
         ))}
