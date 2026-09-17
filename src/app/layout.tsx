@@ -1,0 +1,83 @@
+import type { Metadata } from "next"
+import { Geist, Geist_Mono, Newsreader } from "next/font/google"
+
+import { ThemeProvider } from "@/components/theme-provider"
+import { profile } from "@/lib/site-data"
+
+import "./globals.css"
+
+const geistSans = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+})
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+})
+
+const newsreader = Newsreader({
+  variable: "--font-newsreader",
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+})
+
+const description = `${profile.title} at ${profile.affiliation}, Seoul. AI and robotics for safety-critical systems: video surveillance, IoT, SLAM, and LiDAR–camera fusion.`
+
+export const metadata: Metadata = {
+  title: `${profile.name} — ${profile.title} (${profile.affiliation})`,
+  description,
+  authors: [{ name: profile.shortName }],
+  icons: { icon: "/favicon.svg" },
+  openGraph: {
+    title: `${profile.shortName} — ${profile.title} & AI Researcher`,
+    description,
+    type: "website",
+    url: profile.links.site,
+    images: [{ url: "/images/me.jpg" }],
+  },
+}
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  jobTitle: profile.title,
+  worksFor: {
+    "@type": "CollegeOrUniversity",
+    name: profile.affiliation,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Seoul",
+      addressCountry: "KR",
+    },
+  },
+  email: profile.links.email,
+  url: profile.links.site,
+  sameAs: [
+    profile.links.github,
+    profile.links.scholar,
+    profile.links.orcid,
+    profile.links.linkedin,
+    profile.links.youtube,
+    profile.links.researchgate,
+  ],
+}
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${geistSans.variable} ${geistMono.variable} ${newsreader.variable} h-full scroll-smooth antialiased`}
+    >
+      <body className="min-h-full flex flex-col font-sans">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+        <ThemeProvider>{children}</ThemeProvider>
+      </body>
+    </html>
+  )
+}
