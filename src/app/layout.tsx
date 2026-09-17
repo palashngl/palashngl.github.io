@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { Geist, Geist_Mono, Newsreader } from "next/font/google"
+import { Geist, Geist_Mono, Newsreader, Noto_Sans_KR } from "next/font/google"
 
 import { ThemeProvider } from "@/components/theme-provider"
 import { profile } from "@/lib/site-data"
@@ -20,6 +20,12 @@ const newsreader = Newsreader({
   variable: "--font-newsreader",
   subsets: ["latin"],
   style: ["normal", "italic"],
+})
+
+const notoSansKr = Noto_Sans_KR({
+  variable: "--font-noto-sans-kr",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 })
 
 const description = `${profile.title} at ${profile.affiliation}, Seoul. AI and robotics for safety-critical systems: video surveillance, IoT, SLAM, and LiDAR–camera fusion.`
@@ -69,7 +75,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} ${newsreader.variable} h-full scroll-smooth antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${newsreader.variable} ${notoSansKr.variable} h-full scroll-smooth antialiased`}
     >
       <body className="min-h-full flex flex-col font-sans">
         <script

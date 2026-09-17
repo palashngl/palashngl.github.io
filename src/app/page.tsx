@@ -1,7 +1,9 @@
 import { AboutSection } from "@/components/about-section"
 import { AwardsSection } from "@/components/awards-section"
 import { ContactSection } from "@/components/contact-section"
+import { GithubSection } from "@/components/github-section"
 import { Hero } from "@/components/hero"
+import { IpSection } from "@/components/ip-section"
 import { MediaSection } from "@/components/media-section"
 import { ProjectsSection } from "@/components/projects-section"
 import { PrototypesSection } from "@/components/prototypes-section"
@@ -27,6 +29,8 @@ export default function Home() {
           <PrototypesSection />
           <WorkSection />
           <ProjectsSection />
+          <IpSection />
+          <GithubSection />
           <PublicationsSection />
           <AwardsSection />
           <MediaSection />

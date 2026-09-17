@@ -24,7 +24,10 @@ export function SiteHeader() {
           {profile.shortName}
         </a>
 
-        <nav className="hidden items-center gap-5 lg:flex" aria-label="Primary">
+        <nav
+          className="hidden items-center gap-3 text-[13px] xl:flex"
+          aria-label="Primary"
+        >
           {navItems.map((item) => (
             <a
               key={item.href}
@@ -37,7 +40,7 @@ export function SiteHeader() {
           <ThemeToggle />
         </nav>
 
-        <div className="flex items-center gap-2 lg:hidden">
+        <div className="flex items-center gap-2 xl:hidden">
           <ThemeToggle />
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger
