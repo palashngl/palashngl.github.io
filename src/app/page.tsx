@@ -5,6 +5,7 @@ import { GithubSection } from "@/components/github-section"
 import { Hero } from "@/components/hero"
 import { IpSection } from "@/components/ip-section"
 import { MediaSection } from "@/components/media-section"
+import { ProductsSection } from "@/components/products-section"
 import { ProjectsSection } from "@/components/projects-section"
 import { PrototypesSection } from "@/components/prototypes-section"
 import { PublicationsSection } from "@/components/publications-section"
@@ -28,6 +29,7 @@ export default function Home() {
           <AboutSection />
           <PrototypesSection />
           <WorkSection />
+          <ProductsSection />
           <ProjectsSection />
           <IpSection />
           <GithubSection />

@@ -80,6 +80,7 @@ export const navItems = [
   { href: "#about", label: "About" },
   { href: "#prototypes", label: "Prototypes" },
   { href: "#work", label: "Work" },
+  { href: "#products", label: "Products" },
   { href: "#projects", label: "Projects" },
   { href: "#ip", label: "Patents" },
   { href: "#github", label: "GitHub" },
@@ -87,6 +88,41 @@ export const navItems = [
   { href: "#awards", label: "Awards" },
   { href: "#media", label: "Media" },
   { href: "#contact", label: "Contact" },
+] as const
+
+export const products = [
+  {
+    name: "HabitNook",
+    tagline: "Your cozy AI study companion",
+    href: "https://www.myhabitnook.com/",
+    image: "/images/products/habitnook.jpg",
+    imageAlt: "HabitNook — Your Cozy Study Companion",
+    badge: "Free online",
+    accent: "from-amber-700/90 to-orange-400/40",
+    body: "A free study companion for tracking habits, running focus sessions, and planning coursework — with Nooki as an AI partner for staying consistent.",
+    features: [
+      "Habit tracker",
+      "Pomodoro / focus timer",
+      "Study planner",
+      "Nooki AI companion",
+    ],
+  },
+  {
+    name: "CutKarlo",
+    tagline: "Free online video editor, AI tools & game studio",
+    href: "https://www.cutkarlo.com/",
+    image: "/images/products/cutkarlo.jpg",
+    imageAlt: "CutKarlo — Free Online Video Editor, AI Tools and Game Studio",
+    badge: "Free online",
+    accent: "from-violet-700/90 to-sky-400/40",
+    body: "Browser-first video editing with trim, captions, silence removal, and local export. Free tools run on your device — no credit card — plus optional AI, a game studio, and a design studio.",
+    features: [
+      "In-browser video editor",
+      "Captions & silence removal",
+      "Game studio",
+      "Design studio",
+    ],
+  },
 ] as const
 
 export const organizations = [
