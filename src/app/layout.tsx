@@ -31,6 +31,7 @@ const notoSansKr = Noto_Sans_KR({
 const description = `${profile.title} at ${profile.affiliation}, Seoul. AI and robotics for safety-critical systems: video surveillance, IoT, SLAM, and LiDAR–camera fusion.`
 
 export const metadata: Metadata = {
+  metadataBase: new URL(profile.links.site),
   title: `${profile.name} — ${profile.title} (${profile.affiliation})`,
   description,
   authors: [{ name: profile.shortName }],

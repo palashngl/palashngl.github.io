@@ -22,14 +22,36 @@ npx next dev --hostname 127.0.0.1 --port 43123
 ## Scripts
 
 - `npm run dev` — development server
-- `npm run build` — production build
-- `npm run start` — serve the production build
+- `npm run build` — static export to `out/` (GitHub Pages ready)
+- `npm run start` — not used for GitHub Pages (static `out/` is served instead)
 - `npm run lint` — ESLint
 
 ## Content
 
 Profile copy, publications, and photos live in `src/lib/site-data.ts` and `public/`. Update `Palashcv.pdf` in `public/` when the CV changes.
 
-## Deploy
+## Replace palashngl.github.io
 
-The app is a standard Next.js App Router project. It can be deployed on Vercel, or exported/hosted wherever Node is available. GitHub Pages can still serve the original static site at `palashngl.github.io`.
+This project exports a static site. Push it to **[palashngl/palashngl.github.io](https://github.com/palashngl/palashngl.github.io)** and GitHub Actions will publish it at [https://palashngl.github.io/](https://palashngl.github.io/).
+
+1. On GitHub, open `palashngl/palashngl.github.io` (or create that repo if needed).
+2. Add this project as the remote and push `main`:
+
+   ```bash
+   git remote add github https://github.com/palashngl/palashngl.github.io.git
+   git push -u github main --force
+   ```
+
+   `--force` is only needed if that repo still holds the old single-file homepage. It replaces that old `index.html` with this Next.js source.
+
+3. In the GitHub repo: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+4. Wait for the **Deploy GitHub Pages** workflow. The live site is [https://palashngl.github.io/](https://palashngl.github.io/).
+
+To preview the same files GitHub Pages will serve:
+
+```bash
+npm run build
+npx serve out
+```
+
+The export is configured for the **user site** at the domain root (`palashngl.github.io`), with no `basePath`. If you publish from a different repository name, set `basePath` in `next.config.ts` first.
