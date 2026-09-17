@@ -14,7 +14,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { patents, softwareRegistrations } from "@/lib/site-data"
+import { useSite } from "@/lib/i18n/use-site"
 import { cn } from "@/lib/utils"
 
 function MetaRow({ label, value }: { label: string; value: string }) {
@@ -36,11 +36,13 @@ function CertificateFrame({
   src,
   alt,
   caption,
+  overlay,
   onExpand,
 }: {
   src: string
   alt: string
   caption: string
+  overlay: string
   onExpand: () => void
 }) {
   return (
@@ -59,7 +61,7 @@ function CertificateFrame({
         />
         <span className="absolute inset-x-0 bottom-0 flex items-center justify-center gap-1 bg-black/55 py-2 text-xs font-medium text-white opacity-0 transition group-hover:opacity-100">
           <Expand className="size-3.5" />
-          View certificate
+          {overlay}
         </span>
       </button>
       <p className="text-center text-xs font-medium text-muted-foreground">
@@ -70,22 +72,23 @@ function CertificateFrame({
 }
 
 export function IpSection() {
+  const { patents, softwareRegistrations, ui } = useSite()
   const [preview, setPreview] = useState<Preview | null>(null)
 
   return (
     <Section
       id="ip"
-      eyebrow="Intellectual property"
-      title="Patents & Software Registrations"
-      intro="Official Korean certificates of patent, software copyright, and NIPA Software Asset Bank registration, held by the Industry–Academy Cooperation Foundation of Sejong University. Open a certificate to view it, or download the signed PDF."
+      eyebrow={ui.ipEyebrow}
+      title={ui.ipTitle}
+      intro={ui.ipIntro}
     >
       <Tabs defaultValue="patents">
         <TabsList className="mb-6">
           <TabsTrigger value="patents">
-            Patents ({patents.length})
+            {ui.patentsTab} ({patents.length})
           </TabsTrigger>
           <TabsTrigger value="software">
-            Software ({softwareRegistrations.length})
+            {ui.softwareTab} ({softwareRegistrations.length})
           </TabsTrigger>
         </TabsList>
 
@@ -99,12 +102,13 @@ export function IpSection() {
                 <div className="w-full max-w-[240px]">
                   <CertificateFrame
                     src={item.thumb}
-                    alt={`Certificate of Patent ${item.number}`}
-                    caption="Certificate of Patent"
+                    alt={`${ui.certificateCaptionPatent} ${item.number}`}
+                    caption={ui.certificateCaptionPatent}
+                    overlay={ui.viewCertificate}
                     onExpand={() =>
                       setPreview({
                         src: item.thumb,
-                        alt: `Certificate of Patent ${item.number}`,
+                        alt: `${ui.certificateCaptionPatent} ${item.number}`,
                         href: item.documents[0].href,
                       })
                     }
@@ -122,13 +126,13 @@ export function IpSection() {
                   {item.summary}
                 </p>
                 <dl className="mt-4 space-y-1.5">
-                  <MetaRow label="Patent number" value={item.number} />
-                  <MetaRow label="Application no." value={item.application} />
-                  <MetaRow label="Filing date" value={item.filed} />
-                  <MetaRow label="Registration date" value={item.registered} />
-                  <MetaRow label="Patentee" value={item.assignee} />
-                  <MetaRow label="Inventors" value={item.inventors} />
-                  <MetaRow label="Issuing office" value={item.office} />
+                  <MetaRow label={ui.patentNumber} value={item.number} />
+                  <MetaRow label={ui.applicationNo} value={item.application} />
+                  <MetaRow label={ui.filingDate} value={item.filed} />
+                  <MetaRow label={ui.registrationDate} value={item.registered} />
+                  <MetaRow label={ui.patentee} value={item.assignee} />
+                  <MetaRow label={ui.inventors} value={item.inventors} />
+                  <MetaRow label={ui.issuingOffice} value={item.office} />
                 </dl>
                 <div className="mt-5 flex flex-wrap gap-2">
                   {item.documents.map((doc) => (
@@ -158,24 +162,26 @@ export function IpSection() {
               <div className="grid gap-4 bg-[#f4efe6] p-4 sm:grid-cols-2 dark:bg-zinc-900 md:p-5">
                 <CertificateFrame
                   src={item.thumb}
-                  alt={`Copyright certificate ${item.number}`}
-                  caption="Korea Copyright Commission"
+                  alt={`${ui.certificateCaptionCopyright} ${item.number}`}
+                  caption={ui.certificateCaptionCopyright}
+                  overlay={ui.viewCertificate}
                   onExpand={() =>
                     setPreview({
                       src: item.thumb,
-                      alt: `Copyright certificate ${item.number}`,
+                      alt: `${ui.certificateCaptionCopyright} ${item.number}`,
                       href: item.documents[0].href,
                     })
                   }
                 />
                 <CertificateFrame
                   src={item.assetThumb}
-                  alt={`NIPA software registration ${item.asset}`}
-                  caption="NIPA Software Asset Bank"
+                  alt={`${ui.certificateCaptionNipa} ${item.asset}`}
+                  caption={ui.certificateCaptionNipa}
+                  overlay={ui.viewCertificate}
                   onExpand={() =>
                     setPreview({
                       src: item.assetThumb,
-                      alt: `NIPA software registration ${item.asset}`,
+                      alt: `${ui.certificateCaptionNipa} ${item.asset}`,
                       href: item.documents[1].href,
                     })
                   }
@@ -192,16 +198,16 @@ export function IpSection() {
                   {item.summary}
                 </p>
                 <dl className="mt-4 space-y-1.5">
-                  <MetaRow label="Registration no." value={item.number} />
-                  <MetaRow label="Work type" value={item.type} />
-                  <MetaRow label="Creation date" value={item.created} />
-                  <MetaRow label="Registration date" value={item.registered} />
-                  <MetaRow label="Copyright holder" value={item.author} />
-                  <MetaRow label="NIPA asset ID" value={item.asset} />
-                  <MetaRow label="NIPA registered" value={item.assetRegistered} />
-                  <MetaRow label="NTIS software ID" value={item.ntisId} />
-                  <MetaRow label="National R&D project" value={item.project} />
-                  <MetaRow label="Project ID" value={item.projectId} />
+                  <MetaRow label={ui.registrationNo} value={item.number} />
+                  <MetaRow label={ui.workType} value={item.type} />
+                  <MetaRow label={ui.creationDate} value={item.created} />
+                  <MetaRow label={ui.registrationDate} value={item.registered} />
+                  <MetaRow label={ui.copyrightHolder} value={item.author} />
+                  <MetaRow label={ui.nipaAssetId} value={item.asset} />
+                  <MetaRow label={ui.nipaRegistered} value={item.assetRegistered} />
+                  <MetaRow label={ui.ntisId} value={item.ntisId} />
+                  <MetaRow label={ui.rdProject} value={item.project} />
+                  <MetaRow label={ui.projectId} value={item.projectId} />
                 </dl>
                 <div className="mt-5 flex flex-wrap gap-2">
                   {item.documents.map((doc) => (
@@ -226,7 +232,7 @@ export function IpSection() {
                       )}
                     >
                       <FolderGit2 />
-                      Source code
+                      {ui.sourceCode}
                     </a>
                   ) : null}
                 </div>
@@ -250,8 +256,7 @@ export function IpSection() {
                   {preview.alt}
                 </DialogTitle>
                 <DialogDescription>
-                  Official certificate. Download the signed PDF for the full
-                  document.
+                  {ui.certificateDialogHint}
                 </DialogDescription>
               </DialogHeader>
               <div className="mx-auto w-full max-w-2xl overflow-hidden rounded-sm bg-white shadow-xl ring-1 ring-black/10">
@@ -273,7 +278,7 @@ export function IpSection() {
                 )}
               >
                 <Download />
-                Download signed PDF
+                {ui.downloadPdf}
               </a>
             </>
           ) : null}

@@ -11,19 +11,25 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog"
-import { prototypes } from "@/lib/site-data"
+import { useSite } from "@/lib/i18n/use-site"
 
-type GalleryImage = (typeof prototypes)[number]["images"][number]
+type GalleryImage = {
+  src: string
+  alt: string
+  width: number
+  height: number
+}
 
 export function PrototypesSection() {
+  const { prototypes, ui } = useSite()
   const [active, setActive] = useState<GalleryImage | null>(null)
 
   return (
     <Section
       id="prototypes"
-      eyebrow="Hardware"
-      title="Prototype Evolution"
-      intro="From an early unmanned ground vehicle to a gesture-controlled 3D-printed prosthetic hand and a disaster-response SLAM rover, these platforms mark a long-term hands-on path in robotics, assistive hardware, and field autonomy."
+      eyebrow={ui.prototypesEyebrow}
+      title={ui.prototypesTitle}
+      intro={ui.prototypesIntro}
     >
       <div className="space-y-6">
         {prototypes.map((item) => (
@@ -78,7 +84,7 @@ export function PrototypesSection() {
             <>
               <DialogHeader className="sr-only">
                 <DialogTitle>{active.alt}</DialogTitle>
-                <DialogDescription>Prototype photograph</DialogDescription>
+                <DialogDescription>{ui.prototypePhoto}</DialogDescription>
               </DialogHeader>
               <Image
                 src={active.src}

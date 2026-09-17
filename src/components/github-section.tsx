@@ -1,19 +1,22 @@
+"use client"
+
 import { ArrowUpRight } from "lucide-react"
 
 import { Section } from "@/components/section"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { githubRepos, profile } from "@/lib/site-data"
+import { useSite } from "@/lib/i18n/use-site"
 
 export function GithubSection() {
+  const { githubRepos, profile, ui } = useSite()
   return (
     <Section
       id="github"
-      eyebrow="Code"
-      title="GitHub repositories"
-      intro="Public research code and datasets spanning disaster robotics, fire perception, avatar generation, and sensor fusion."
+      eyebrow={ui.githubEyebrow}
+      title={ui.githubTitle}
+      intro={ui.githubIntro}
     >
       <p className="mb-5 text-sm">
-        Account:{" "}
+        {ui.account}:{" "}
         <a
           href={profile.links.github}
           target="_blank"
@@ -44,7 +47,7 @@ export function GithubSection() {
                 rel="noopener noreferrer"
                 className="mt-3 inline-flex items-center gap-1 text-sm text-sky-700 hover:underline dark:text-sky-300"
               >
-                Open repository
+                {ui.openRepo}
                 <ArrowUpRight className="size-3.5" />
               </a>
             </CardContent>

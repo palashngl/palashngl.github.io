@@ -6,23 +6,20 @@ import { ArrowUpRight, Search } from "lucide-react"
 import { Section } from "@/components/section"
 import { Input } from "@/components/ui/input"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { useSite } from "@/lib/i18n/use-site"
 import { publications, type Publication } from "@/lib/site-data"
 
-const groups = [
-  { value: "journals", label: "Journals", items: publications.journals },
-  {
-    value: "conferences",
-    label: "Conferences",
-    items: publications.conferences,
-  },
-  { value: "preprints", label: "Preprints", items: publications.preprints },
-] as const
-
-function PublicationList({ items }: { items: Publication[] }) {
+function PublicationList({
+  items,
+  empty,
+}: {
+  items: Publication[]
+  empty: string
+}) {
   if (items.length === 0) {
     return (
       <p className="rounded-xl border border-dashed border-border px-4 py-8 text-sm text-muted-foreground">
-        No matching papers in this group.
+        {empty}
       </p>
     )
   }
@@ -57,8 +54,19 @@ function PublicationList({ items }: { items: Publication[] }) {
 }
 
 export function PublicationsSection() {
+  const { ui } = useSite()
   const [query, setQuery] = useState("")
   const q = query.trim().toLowerCase()
+
+  const groups = [
+    { value: "journals", label: ui.journals, items: publications.journals },
+    {
+      value: "conferences",
+      label: ui.conferences,
+      items: publications.conferences,
+    },
+    { value: "preprints", label: ui.preprints, items: publications.preprints },
+  ] as const
 
   const filtered = useMemo(() => {
     const match = (paper: Publication) =>
@@ -82,17 +90,17 @@ export function PublicationsSection() {
   return (
     <Section
       id="publications"
-      eyebrow="Writing"
-      title="Publications"
-      intro={`${total} selected papers across journals, conferences, and preprints. Search by title, author, or venue.`}
+      eyebrow={ui.publicationsEyebrow}
+      title={ui.publicationsTitle}
+      intro={`${total} ${ui.publicationsIntro}`}
     >
       <div className="relative mb-6 max-w-md">
         <Search className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
         <Input
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="Search publications"
-          aria-label="Search publications"
+          placeholder={ui.searchPublications}
+          aria-label={ui.searchPublications}
           className="pl-8"
         />
       </div>
@@ -107,7 +115,7 @@ export function PublicationsSection() {
         </TabsList>
         {groups.map((group) => (
           <TabsContent key={group.value} value={group.value}>
-            <PublicationList items={filtered[group.value]} />
+            <PublicationList items={filtered[group.value]} empty={ui.noPapers} />
           </TabsContent>
         ))}
       </Tabs>

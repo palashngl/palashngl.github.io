@@ -1,11 +1,15 @@
+"use client"
+
 import Image from "next/image"
 
 import { Section } from "@/components/section"
-import { organizations, profile } from "@/lib/site-data"
+import { useSite } from "@/lib/i18n/use-site"
 
 export function AboutSection() {
+  const { profile, organizations, ui } = useSite()
+
   return (
-    <Section id="about" eyebrow="Profile" title="About">
+    <Section id="about" eyebrow={ui.aboutEyebrow} title={ui.aboutTitle}>
       <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr]">
         <div className="space-y-8">
           <p className="text-base leading-relaxed text-pretty md:text-lg">
@@ -13,7 +17,7 @@ export function AboutSection() {
           </p>
 
           <div>
-            <h3 className="mb-3 text-lg font-semibold">Key research areas</h3>
+            <h3 className="mb-3 text-lg font-semibold">{ui.researchAreas}</h3>
             <ul className="space-y-3">
               {profile.researchAreas.map((area) => (
                 <li
@@ -30,7 +34,7 @@ export function AboutSection() {
           </div>
 
           <div>
-            <h3 className="mb-3 text-lg font-semibold">Education</h3>
+            <h3 className="mb-3 text-lg font-semibold">{ui.education}</h3>
             <ul className="divide-y divide-dashed divide-border rounded-xl border border-border bg-card">
               {profile.education.map((item) => (
                 <li key={item.degree} className="px-4 py-3">
@@ -55,19 +59,19 @@ export function AboutSection() {
         <aside className="space-y-4">
           <div className="rounded-xl border border-border bg-card p-4 text-sm">
             <p>
-              <span className="text-muted-foreground">Location</span>
+              <span className="text-muted-foreground">{ui.location}</span>
               <br />
               {profile.location}
             </p>
             <p className="mt-3">
-              <span className="text-muted-foreground">Email</span>
+              <span className="text-muted-foreground">{ui.email}</span>
               <br />
               <a className="hover:underline" href={profile.links.email}>
                 {profile.email}
               </a>
             </p>
             <p className="mt-3">
-              <span className="text-muted-foreground">Profiles</span>
+              <span className="text-muted-foreground">{ui.profiles}</span>
               <br />
               <a
                 className="hover:underline"

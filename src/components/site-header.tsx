@@ -3,6 +3,7 @@
 import { Menu } from "lucide-react"
 import { useState } from "react"
 
+import { LanguageToggle } from "@/components/language-toggle"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { Button } from "@/components/ui/button"
 import {
@@ -12,10 +13,11 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet"
-import { navItems, profile } from "@/lib/site-data"
+import { useSite } from "@/lib/i18n/use-site"
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false)
+  const { profile, navItems, ui } = useSite()
 
   return (
     <header className="sticky top-0 z-40 border-b border-border/70 bg-background/80 backdrop-blur-md">
@@ -25,8 +27,8 @@ export function SiteHeader() {
         </a>
 
         <nav
-          className="hidden items-center gap-3 text-[13px] xl:flex"
-          aria-label="Primary"
+          className="hidden items-center gap-2.5 text-[13px] xl:flex"
+          aria-label={ui.navAria}
         >
           {navItems.map((item) => (
             <a
@@ -37,15 +39,17 @@ export function SiteHeader() {
               {item.label}
             </a>
           ))}
+          <LanguageToggle />
           <ThemeToggle />
         </nav>
 
         <div className="flex items-center gap-2 xl:hidden">
+          <LanguageToggle />
           <ThemeToggle />
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger
               render={
-                <Button variant="outline" size="icon" aria-label="Open menu" />
+                <Button variant="outline" size="icon" aria-label={ui.openMenu} />
               }
             >
               <Menu />
@@ -54,7 +58,7 @@ export function SiteHeader() {
               <SheetHeader>
                 <SheetTitle>{profile.shortName}</SheetTitle>
               </SheetHeader>
-              <nav className="flex flex-col gap-1 px-4" aria-label="Mobile">
+              <nav className="flex flex-col gap-1 px-4" aria-label={ui.mobileAria}>
                 {navItems.map((item) => (
                   <a
                     key={item.href}

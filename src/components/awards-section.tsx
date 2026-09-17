@@ -1,9 +1,12 @@
+"use client"
+
 import { Section } from "@/components/section"
-import { awards } from "@/lib/site-data"
+import { useSite } from "@/lib/i18n/use-site"
 
 export function AwardsSection() {
+  const { awards, ui } = useSite()
   return (
-    <Section id="awards" eyebrow="Recognition" title="Awards & Honors">
+    <Section id="awards" eyebrow={ui.awardsEyebrow} title={ui.awardsTitle}>
       <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card">
         {awards.map((award) => (
           <li

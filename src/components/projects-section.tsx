@@ -1,16 +1,19 @@
+"use client"
+
 import { ArrowUpRight } from "lucide-react"
 
 import { Section } from "@/components/section"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { cidSlam, projects } from "@/lib/site-data"
+import { useSite } from "@/lib/i18n/use-site"
 
 export function ProjectsSection() {
+  const { cidSlam, projects, ui } = useSite()
   return (
     <Section
       id="projects"
-      eyebrow="Research"
-      title="Projects"
-      intro="Current work spans disaster-response SLAM, LiDAR mapping, video synopsis, and environment-centric robot safety."
+      eyebrow={ui.projectsEyebrow}
+      title={ui.projectsTitle}
+      intro={ui.projectsIntro}
     >
       <article className="mb-6 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-5 dark:border-emerald-900 dark:bg-emerald-950/30 md:p-6">
         <h3 className="text-xl font-semibold">{cidSlam.title}</h3>
@@ -32,7 +35,7 @@ export function ProjectsSection() {
                   rel="noopener noreferrer"
                   className="mt-2 inline-flex items-center gap-1 text-sm text-sky-700 hover:underline dark:text-sky-300"
                 >
-                  {item.label ?? "Link"}
+                  {"label" in item && item.label ? item.label : "Link"}
                   <ArrowUpRight className="size-3.5" />
                 </a>
               ) : null}

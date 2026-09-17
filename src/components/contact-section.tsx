@@ -1,3 +1,5 @@
+"use client"
+
 import {
   ExternalLink,
   FolderGit2,
@@ -8,24 +10,25 @@ import {
 
 import { Section } from "@/components/section"
 import { buttonVariants } from "@/components/ui/button"
-import { profile } from "@/lib/site-data"
+import { useSite } from "@/lib/i18n/use-site"
 import { cn } from "@/lib/utils"
 
-const contacts = [
-  { href: profile.links.email, label: "Email", icon: Mail },
-  { href: profile.links.github, label: "GitHub", icon: FolderGit2 },
-  { href: profile.links.scholar, label: "Google Scholar", icon: GraduationCap },
-  { href: profile.links.linkedin, label: "LinkedIn", icon: ExternalLink },
-  { href: profile.links.youtube, label: "YouTube", icon: Video },
-]
-
 export function ContactSection() {
+  const { profile, ui } = useSite()
+  const contacts = [
+    { href: profile.links.email, label: ui.email, icon: Mail },
+    { href: profile.links.github, label: "GitHub", icon: FolderGit2 },
+    { href: profile.links.scholar, label: ui.googleScholar, icon: GraduationCap },
+    { href: profile.links.linkedin, label: ui.linkedin, icon: ExternalLink },
+    { href: profile.links.youtube, label: ui.youtube, icon: Video },
+  ]
+
   return (
     <Section
       id="contact"
-      eyebrow="Get in touch"
-      title="Contact"
-      intro="For research collaboration, talks, or student inquiries, the fastest route is email."
+      eyebrow={ui.contactEyebrow}
+      title={ui.contactTitle}
+      intro={ui.contactIntro}
     >
       <div className="flex flex-wrap gap-3">
         {contacts.map((item) => (

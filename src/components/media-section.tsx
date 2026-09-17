@@ -1,12 +1,15 @@
+"use client"
+
 import { ArrowUpRight } from "lucide-react"
 
 import { Section } from "@/components/section"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { media } from "@/lib/site-data"
+import { useSite } from "@/lib/i18n/use-site"
 
 export function MediaSection() {
+  const { media, ui } = useSite()
   return (
-    <Section id="media" eyebrow="Outreach" title="Media & Talks">
+    <Section id="media" eyebrow={ui.mediaEyebrow} title={ui.mediaTitle}>
       <div className="grid gap-4 md:grid-cols-2">
         {media.map((item) => (
           <Card key={item.title}>

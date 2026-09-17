@@ -1,18 +1,21 @@
+"use client"
+
 import { ArrowUpRight } from "lucide-react"
 import Image from "next/image"
 
 import { Section } from "@/components/section"
 import { buttonVariants } from "@/components/ui/button"
-import { products } from "@/lib/site-data"
+import { useSite } from "@/lib/i18n/use-site"
 import { cn } from "@/lib/utils"
 
 export function ProductsSection() {
+  const { products, ui } = useSite()
   return (
     <Section
       id="products"
-      eyebrow="Shipped"
-      title="Products"
-      intro="Two free web products — a cozy AI study companion and an in-browser video editor — available to use online without a purchase."
+      eyebrow={ui.productsEyebrow}
+      title={ui.productsTitle}
+      intro={ui.productsIntro}
     >
       <div className="grid gap-6 lg:grid-cols-2">
         {products.map((product) => (
@@ -67,7 +70,7 @@ export function ProductsSection() {
                   rel="noopener noreferrer"
                   className={cn(buttonVariants({ size: "lg" }))}
                 >
-                  Open {product.name}
+                  {ui.openProduct} {product.name}
                   <ArrowUpRight />
                 </a>
               </div>

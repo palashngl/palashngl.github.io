@@ -1,7 +1,14 @@
 import type { Metadata } from "next"
-import { Geist, Geist_Mono, Newsreader, Noto_Sans_KR } from "next/font/google"
+import {
+  Geist,
+  Geist_Mono,
+  Newsreader,
+  Noto_Sans_Devanagari,
+  Noto_Sans_KR,
+} from "next/font/google"
 
 import { ThemeProvider } from "@/components/theme-provider"
+import { LocaleProvider } from "@/lib/i18n/locale"
 import { profile } from "@/lib/site-data"
 
 import "./globals.css"
@@ -25,6 +32,12 @@ const newsreader = Newsreader({
 const notoSansKr = Noto_Sans_KR({
   variable: "--font-noto-sans-kr",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+})
+
+const notoSansDeva = Noto_Sans_Devanagari({
+  variable: "--font-noto-sans-deva",
+  subsets: ["devanagari"],
   weight: ["400", "500", "600", "700"],
 })
 
@@ -76,14 +89,21 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} ${newsreader.variable} ${notoSansKr.variable} h-full scroll-smooth antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${newsreader.variable} ${notoSansKr.variable} ${notoSansDeva.variable} h-full scroll-smooth antialiased`}
     >
       <body className="min-h-full flex flex-col font-sans">
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var q=new URLSearchParams(location.search).get("lang");var s=q||localStorage.getItem("site-locale");if(s==="mr"){document.documentElement.lang="mr";document.documentElement.dataset.locale="mr"}}catch(e){}})();`,
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          <LocaleProvider>{children}</LocaleProvider>
+        </ThemeProvider>
       </body>
     </html>
   )

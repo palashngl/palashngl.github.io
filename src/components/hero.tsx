@@ -1,11 +1,15 @@
+"use client"
+
 import { ArrowUpRight, Download, Mail, MapPin } from "lucide-react"
 import Image from "next/image"
 
 import { buttonVariants } from "@/components/ui/button"
-import { featuredNews, profile } from "@/lib/site-data"
+import { useSite } from "@/lib/i18n/use-site"
 import { cn } from "@/lib/utils"
 
 export function Hero() {
+  const { profile, featuredNews, ui } = useSite()
+
   return (
     <section className="relative overflow-hidden border-b border-border/70">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(14,165,233,0.18),transparent_42%),radial-gradient(circle_at_80%_20%,rgba(16,185,129,0.12),transparent_36%)]" />
@@ -15,7 +19,7 @@ export function Hero() {
             {profile.title} · {profile.affiliation}
           </p>
           <h1 className="font-heading text-4xl leading-[1.05] font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl">
-            Hi, I&apos;m {profile.name}
+            {ui.hi} {profile.name}
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl">
             {profile.lead}
@@ -39,13 +43,13 @@ export function Hero() {
               className={cn(buttonVariants({ size: "lg" }))}
             >
               <Download />
-              Download CV
+              {ui.downloadCv}
             </a>
             <a
               href="#contact"
               className={cn(buttonVariants({ variant: "outline", size: "lg" }))}
             >
-              Contact
+              {ui.contact}
             </a>
             <a
               href={profile.links.scholar}
@@ -53,7 +57,7 @@ export function Hero() {
               rel="noopener noreferrer"
               className={cn(buttonVariants({ variant: "ghost", size: "lg" }))}
             >
-              Google Scholar
+              {ui.googleScholar}
               <ArrowUpRight />
             </a>
           </div>
@@ -72,7 +76,7 @@ export function Hero() {
           <div className="overflow-hidden rounded-3xl border border-border bg-card shadow-xl shadow-sky-950/5">
             <Image
               src="/images/me.jpg"
-              alt="Portrait of Dr. Palash Yuvraj Ingle"
+              alt={ui.portraitAlt}
               width={960}
               height={1278}
               priority
