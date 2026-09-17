@@ -2,7 +2,7 @@
 
 Personal research site for **Dr. Palash Yuvraj Ingle**, Research Professor at Sejong University in Seoul. It covers his work in AI, robotics, SLAM, video surveillance, and LiDAR–camera fusion, along with prototypes, publications, awards, and contact details.
 
-This is a Next.js rebuild of [palashngl.github.io](https://palashngl.github.io/), with working paper links, a publication search, dark mode, a Korean patents and software-registration section, and a mobile layout.
+This is a Next.js rebuild of [palashngl.github.io](https://palashngl.github.io/), with working paper links, a publication search, dark mode, Korean patent and software certificates (shown in English), and a mobile layout.
 
 ## Run locally
 
