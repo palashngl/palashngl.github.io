@@ -582,6 +582,9 @@ export const softwareRegistrations = [
     summary:
       "Copyright-registered software that generates a personalized avatar from monocular video. Linked to the BodyAvatar research code.",
     thumb: "/ip/thumbs/copyright-C-2026-045392.jpg",
+    assetThumb: "/ip/thumbs/swbank-ASSET-0016408.jpg",
+    assetRegistered: "17 September 2026",
+    ntisId: "202609160010",
     repo: "https://github.com/palashngl/bodyavatar",
     documents: [
       {
@@ -589,7 +592,7 @@ export const softwareRegistrations = [
         href: "/ip/copyright-C-2026-045392.pdf",
       },
       {
-        label: "Software Asset Bank record",
+        label: "NIPA software registration",
         href: "/ip/swbank-ASSET-0016408.pdf",
       },
     ] satisfies IpDocument[],
@@ -610,13 +613,16 @@ export const softwareRegistrations = [
     summary:
       "Copyright-registered program for adaptive, energy-aware guidance of AI model training.",
     thumb: "/ip/thumbs/copyright-C-2026-044829.jpg",
+    assetThumb: "/ip/thumbs/swbank-ASSET-0016404.jpg",
+    assetRegistered: "17 September 2026",
+    ntisId: "202609160006",
     documents: [
       {
         label: "Copyright certificate",
         href: "/ip/copyright-C-2026-044829.pdf",
       },
       {
-        label: "Software Asset Bank record",
+        label: "NIPA software registration",
         href: "/ip/swbank-ASSET-0016404.pdf",
       },
     ] satisfies IpDocument[],
@@ -637,13 +643,16 @@ export const softwareRegistrations = [
     summary:
       "Copyright-registered software that extracts abnormal objects from multi-view cameras and composes a short video synopsis.",
     thumb: "/ip/thumbs/copyright-C-2022-026756.jpg",
+    assetThumb: "/ip/thumbs/swbank-ASSET-0008865.jpg",
+    assetRegistered: "15 July 2022",
+    ntisId: "202206300005",
     documents: [
       {
         label: "Copyright certificate",
         href: "/ip/copyright-C-2022-026756.pdf",
       },
       {
-        label: "Software Asset Bank record",
+        label: "NIPA software registration",
         href: "/ip/swbank-ASSET-0008865.pdf",
       },
     ] satisfies IpDocument[],

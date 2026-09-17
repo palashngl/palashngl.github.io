@@ -35,20 +35,20 @@ type Preview = {
 function CertificateFrame({
   src,
   alt,
-  href,
+  caption,
   onExpand,
 }: {
   src: string
   alt: string
-  href: string
+  caption: string
   onExpand: () => void
 }) {
   return (
-    <div className="flex items-center justify-center bg-[#f4efe6] p-4 dark:bg-zinc-900 md:p-5">
+    <div className="flex flex-col items-center gap-2">
       <button
         type="button"
         onClick={onExpand}
-        className="group relative w-full max-w-[240px] overflow-hidden rounded-sm border border-amber-900/20 bg-white shadow-[0_12px_40px_rgba(40,20,0,0.18)] ring-1 ring-black/5 focus-visible:ring-2 focus-visible:ring-ring"
+        className="group relative w-full overflow-hidden rounded-sm border border-amber-900/20 bg-white shadow-[0_12px_40px_rgba(40,20,0,0.18)] ring-1 ring-black/5 focus-visible:ring-2 focus-visible:ring-ring"
       >
         <Image
           src={src}
@@ -62,9 +62,9 @@ function CertificateFrame({
           View certificate
         </span>
       </button>
-      <a href={href} className="sr-only">
-        Open PDF
-      </a>
+      <p className="text-center text-xs font-medium text-muted-foreground">
+        {caption}
+      </p>
     </div>
   )
 }
@@ -77,7 +77,7 @@ export function IpSection() {
       id="ip"
       eyebrow="Intellectual property"
       title="Patents & Software Registrations"
-      intro="Official Korean certificates of patent and software copyright, registered to the Industry–Academy Cooperation Foundation of Sejong University. Open a certificate to view it, or download the signed PDF."
+      intro="Official Korean certificates of patent, software copyright, and NIPA Software Asset Bank registration, held by the Industry–Academy Cooperation Foundation of Sejong University. Open a certificate to view it, or download the signed PDF."
     >
       <Tabs defaultValue="patents">
         <TabsList className="mb-6">
@@ -95,18 +95,22 @@ export function IpSection() {
               key={item.number}
               className="grid overflow-hidden rounded-2xl border border-border bg-card md:grid-cols-[280px_1fr]"
             >
-              <CertificateFrame
-                src={item.thumb}
-                alt={`Certificate of Patent ${item.number}`}
-                href={item.documents[0].href}
-                onExpand={() =>
-                  setPreview({
-                    src: item.thumb,
-                    alt: `Certificate of Patent ${item.number}`,
-                    href: item.documents[0].href,
-                  })
-                }
-              />
+              <div className="flex items-center justify-center bg-[#f4efe6] p-4 dark:bg-zinc-900 md:p-5">
+                <div className="w-full max-w-[240px]">
+                  <CertificateFrame
+                    src={item.thumb}
+                    alt={`Certificate of Patent ${item.number}`}
+                    caption="Certificate of Patent"
+                    onExpand={() =>
+                      setPreview({
+                        src: item.thumb,
+                        alt: `Certificate of Patent ${item.number}`,
+                        href: item.documents[0].href,
+                      })
+                    }
+                  />
+                </div>
+              </div>
               <div className="p-5 md:p-6">
                 <p className="text-xs font-semibold tracking-[0.16em] text-sky-700 uppercase dark:text-sky-300">
                   {item.kind}
@@ -149,20 +153,34 @@ export function IpSection() {
           {softwareRegistrations.map((item) => (
             <article
               key={item.number}
-              className="grid overflow-hidden rounded-2xl border border-border bg-card md:grid-cols-[280px_1fr]"
+              className="overflow-hidden rounded-2xl border border-border bg-card"
             >
-              <CertificateFrame
-                src={item.thumb}
-                alt={`Copyright certificate ${item.number}`}
-                href={item.documents[0].href}
-                onExpand={() =>
-                  setPreview({
-                    src: item.thumb,
-                    alt: `Copyright certificate ${item.number}`,
-                    href: item.documents[0].href,
-                  })
-                }
-              />
+              <div className="grid gap-4 bg-[#f4efe6] p-4 sm:grid-cols-2 dark:bg-zinc-900 md:p-5">
+                <CertificateFrame
+                  src={item.thumb}
+                  alt={`Copyright certificate ${item.number}`}
+                  caption="Korea Copyright Commission"
+                  onExpand={() =>
+                    setPreview({
+                      src: item.thumb,
+                      alt: `Copyright certificate ${item.number}`,
+                      href: item.documents[0].href,
+                    })
+                  }
+                />
+                <CertificateFrame
+                  src={item.assetThumb}
+                  alt={`NIPA software registration ${item.asset}`}
+                  caption="NIPA Software Asset Bank"
+                  onExpand={() =>
+                    setPreview({
+                      src: item.assetThumb,
+                      alt: `NIPA software registration ${item.asset}`,
+                      href: item.documents[1].href,
+                    })
+                  }
+                />
+              </div>
               <div className="p-5 md:p-6">
                 <p className="text-xs font-semibold tracking-[0.16em] text-emerald-700 uppercase dark:text-emerald-300">
                   {item.kind} · {item.asset}
@@ -179,6 +197,9 @@ export function IpSection() {
                   <MetaRow label="Creation date" value={item.created} />
                   <MetaRow label="Registration date" value={item.registered} />
                   <MetaRow label="Copyright holder" value={item.author} />
+                  <MetaRow label="NIPA asset ID" value={item.asset} />
+                  <MetaRow label="NIPA registered" value={item.assetRegistered} />
+                  <MetaRow label="NTIS software ID" value={item.ntisId} />
                   <MetaRow label="National R&D project" value={item.project} />
                   <MetaRow label="Project ID" value={item.projectId} />
                 </dl>
